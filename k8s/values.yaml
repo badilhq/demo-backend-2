@@ -12,6 +12,31 @@ app:
   ingress:
     enabled: true
     host: backend-2.127.0.0.1.nip.io
+    className: ""
+
+  # resources:
+  #   requests:
+  #     cpu: 100m
+  #     memory: 128Mi
+  #   limits:
+  #     cpu: 500m
+  #     memory: 256Mi
+  resources: {}
+
+  healthCheck:
+    path: /health
+    livenessProbe:
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    readinessProbe:
+      initialDelaySeconds: 3
+      periodSeconds: 5
 
   env:
     API_URL: "https://jsonplaceholder.typicode.com"
+
+  # Extra env sources (e.g. a Secret providing DATABASE_URL)
+  envFrom: []
+
+  # Extra init containers; strings are rendered with tpl, so `{{ .Values.app.image.tag }}` is the service's image tag
+  initContainers: []
